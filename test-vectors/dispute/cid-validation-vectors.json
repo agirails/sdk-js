@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "description": "CID acceptance on the dispute escalation path. A CID is accepted only if it is a full-string CIDv0 (Qm + 44 base58btc) or CIDv1 base32 (b + at least 58 of [a-z2-7]) and is at most 256 characters long.",
+  "maxLength": 256,
+  "accept": [
+    {
+      "name": "cidv0",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco"
+    },
+    {
+      "name": "cidv1_base32",
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi"
+    },
+    {
+      "name": "cidv1_max_length",
+      "cid": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "reject": [
+    {
+      "name": "empty",
+      "cid": ""
+    },
+    {
+      "name": "local_scheme",
+      "cid": "local://0xabababababababababababababababababababababababababababababababab"
+    },
+    {
+      "name": "ipfs_uri",
+      "cid": "ipfs://QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco"
+    },
+    {
+      "name": "cidv0_trailing_newline",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco\n"
+    },
+    {
+      "name": "cidv1_trailing_newline",
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi\n"
+    },
+    {
+      "name": "cidv0_trailing_space",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco "
+    },
+    {
+      "name": "cidv0_leading_space",
+      "cid": " QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco"
+    },
+    {
+      "name": "cidv0_with_path",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/a"
+    },
+    {
+      "name": "cidv0_non_base58_char",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uc0"
+    },
+    {
+      "name": "cidv0_short",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uc"
+    },
+    {
+      "name": "cidv1_uppercase",
+      "cid": "BAFYBEIGDYRZT5SFP7UDM7HU76UH7Y26NF3EFUYLQABF3OCLGTQY55FBZDI"
+    },
+    {
+      "name": "cidv1_query",
+      "cid": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi?x=1"
+    },
+    {
+      "name": "cidv1_too_long",
+      "cid": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "cidv1_short",
+      "cid": "baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "name": "separator_injection",
+      "cid": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco | assert true"
+    }
+  ]
+}

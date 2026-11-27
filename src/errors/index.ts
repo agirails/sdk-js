@@ -182,8 +182,8 @@ export class StorageError extends ACTPError {
 }
 
 export class InvalidCIDError extends ValidationError {
-  constructor(cid: string, reason?: string) {
-    super('cid', `Invalid IPFS CID: ${cid}${reason ? ` (${reason})` : ''}`);
+  constructor(cid: string, reason?: string, field: string = 'cid') {
+    super(field, `Invalid IPFS CID: ${cid}${reason ? ` (${reason})` : ''}`);
     this.name = 'InvalidCIDError';
   }
 }

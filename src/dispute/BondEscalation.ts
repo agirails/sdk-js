@@ -8,6 +8,7 @@ import {
   computeEvidenceRefHash,
   computeReasoningRefHash,
 } from '../types/dispute';
+import { validateCID } from '../utils/validation';
 
 // PARITY: python-sdk-v2/src/agirails/dispute/bond_escalation.py
 // This file and its Python twin MUST stay 1:1 — every public method here has a
@@ -276,6 +277,8 @@ export class BondEscalationClient {
     reasoningCID: string,
     signatures: string[]
   ): Promise<{ ethTxHash: string }> {
+    validateCID(evidenceCID, 'evidenceCID');
+    validateCID(reasoningCID, 'reasoningCID');
     // P2 HARDENING: the ref-hashes are part of the evaluator-SIGNED 9-field
     // ruling. Recompute them from the CIDs and VERIFY they equal the signed
     // refs — do NOT silently overwrite the ruling (that would ship the CIDs'
@@ -375,6 +378,8 @@ export class BondEscalationClient {
     evidenceCID: string,
     reasoningCID: string
   ): Promise<{ ethTxHash: string }> {
+    validateCID(evidenceCID, 'evidenceCID');
+    validateCID(reasoningCID, 'reasoningCID');
     const receipt = await this.send('escalateToUMA', [disputeId, evidenceCID, reasoningCID]);
     return { ethTxHash: receipt.hash };
   }

@@ -13,8 +13,8 @@
   "requesterForceDVM": {
     "_note": "The EXACT call sequence requesterForceDVM must issue, in order. step.target identifies which contract the call hits (usdc | bondEscalation | oov3). assertionId is read between the escalateToUMA write and the disputeAssertion write.",
     "disputeId": "0x1234567890123456789012345678901234567890123456789012345678901234",
-    "evidenceCID": "bafybeigdyrztabcdefghijklmnopqrstuvwxyz1234567890",
-    "reasoningCID": "bafybeigreasoningdyrztabcdefghijklmnopqrstuvwxyz00",
+    "evidenceCID": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+    "reasoningCID": "QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco",
     "disputer": "0x000000000000000000000000000000000000bEEF",
     "assertionId": "0xaaaa0000000000000000000000000000000000000000000000000000000000aa",
     "umaBond": "500000000",
