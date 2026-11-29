@@ -2,8 +2,63 @@
 
 ## [Unreleased]
 
+## [4.10.0-beta.0] — 2026-11-29
+
+> **Pre-release for Base Sepolia testing.** Published under the `next`
+> dist-tag; `latest` stays on 4.9.0. This build targets the v2 kernel and is
+> **not compatible with the current Base mainnet kernel**: its `deliver()`
+> paths send a 64-byte delivery proof, and the mainnet kernel accepts only the
+> 32-byte window proof. Do not use it for mainnet transactions.
+
+### Breaking
+
+- **The DELIVERED transition proof is now 64 bytes:**
+  `abi.encode(uint256 window, bytes32 resultHash)`, as the v2 kernel requires.
+  `deliver()`, the adapters and the CLI no longer build a window-only proof or
+  a placeholder `resultHash`. A delivery with neither a result nor an explicit
+  `resultHash` throws before any transaction is sent, so `deliver(txId)`
+  callers must pass `computeResultHash(result)` or the AIP-16 envelope hash.
+- `AIRuling` has nine fields (adds `evidenceRefHash` and `reasoningRefHash`),
+  and `BondEscalationClient.submitAIRuling()` takes the evidence and
+  reasoning CIDs as separate arguments. A ruling whose reference hashes do
+  not match the CIDs is refused.
+
+### Added
+
+- **Dispute client surface** (`src/dispute`): `BondEscalationClient`,
+  `CompositeMediator` read and event client, `EvaluatorClient`, `UMAHelper`,
+  `DisputeSplitIndexer` and the `DisputeClient` facade wired into
+  `ACTPClient`; EIP-712 `AIRuling` signing; the canonical evidence-bundle and
+  Schema-2.0.0 evidence-artifact serializers; `AgreementSerializer`. All
+  hashed and signed outputs are checked against golden vectors shared with
+  the Python SDK.
+- Stalled-work recovery helpers on `ACTPKernel`: `getRecoveryGrace()`,
+  `getRecoveryDeadline(txId)` and `recoverStalledInProgress(txId)`.
+- `ACTPClientConfig.actpKernelDeploymentBlock` sets the event-scan start
+  block for a custom kernel. `RequestResult.transaction.escrowId` exposes the
+  escrow on the requester side.
+- The negotiate CLI reads the provider's on-chain price band from
+  AgentRegistry by default; the buyer rejects an out-of-band amount before
+  escrow is locked and again at commit time.
+
+### Fixed
+
+- `quoteInitialBond()` caps the bond at `MAX_ESCALATION_BOND`, matching the
+  contract, instead of quoting more than the chain charges on large escrows.
+- When a `request()` timeout cancels the transaction, the caller now gets the
+  `TimeoutError` with `wasCancelled: true`; before, it was swallowed and the
+  generic timeout came through.
+- x402 nonce generation works on Node 18, which has no global Web Crypto.
+- `MockRuntime` refuses a state file in which an escrow links zero or several
+  transactions, instead of releasing against the first one.
+
 ### Security
 
+- **CIDs sent to BondEscalation are validated first.**
+  `submitAIRuling()`, `escalateToUMA()` and `UMAHelper.requesterForceDVM()`
+  check `evidenceCID` and `reasoningCID` (CIDv0 or CIDv1 base32, at most 256
+  characters) and throw `InvalidCIDError` naming the field before any
+  approval, read or transaction. No released version contained this code.
 - **A DID that names another chain is refused during signature verification.**
   `MessageSigner.verifySignature()` and `verifySignatureOrThrow()` throw
   `DID chainId mismatch` when `from` is `did:ethr:<chainId>:<address>` and
