@@ -162,8 +162,8 @@ describe('P2-4 BondEscalationClient — calldata per IBondEscalation method', ()
     const { client, calls } = makeClient();
     const reasoningHash = '0x' + '11'.repeat(32);
     const bundleHash = '0x' + '22'.repeat(32);
-    const evidenceCID = 'bafybeigevidencecid';
-    const reasoningCID = 'bafybeigreasoningcid';
+    const evidenceCID = 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi';
+    const reasoningCID = 'QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco';
     // P2: the SIGNED ruling already carries the D7 ref-hashes (the evaluator
     // quorum signed over them). The SDK VERIFIES, it does not overwrite.
     const evidenceRefHash = computeEvidenceRefHash(bundleHash, evidenceCID);
@@ -210,8 +210,8 @@ describe('P2-4 BondEscalationClient — calldata per IBondEscalation method', ()
     const { client, calls } = makeClient();
     const reasoningHash = '0x' + '11'.repeat(32);
     const bundleHash = '0x' + '22'.repeat(32);
-    const evidenceCID = 'bafybeigevidencecid';
-    const reasoningCID = 'bafybeigreasoningcid';
+    const evidenceCID = 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi';
+    const reasoningCID = 'QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco';
     const ruling: AIRuling = {
       disputeId: DISPUTE_ID,
       ruling: Ruling.SPLIT,
@@ -226,7 +226,7 @@ describe('P2-4 BondEscalationClient — calldata per IBondEscalation method', ()
     const sigs = ['0x' + 'ab'.repeat(65)];
     // A DIFFERENT evidenceCID than the one the ruling committed to.
     await expect(
-      client.submitAIRuling(ruling, 'bafybeigTAMPEREDcid', reasoningCID, sigs)
+      client.submitAIRuling(ruling, 'bafkreigh2akiscaildcqabsyg3dfr6chu3fgpregiymsck7e7aqa4s52zy', reasoningCID, sigs)
     ).rejects.toThrow(/evidenceCID does not match the signed ruling/);
     // Fail-closed: nothing was sent.
     expect(calls.length).toBe(0);
@@ -256,8 +256,8 @@ describe('P2-4 BondEscalationClient — calldata per IBondEscalation method', ()
 
   test('escalateToUMA (2-CID: evidence + reasoning)', async () => {
     const { client, calls } = makeClient();
-    const evidenceCID = 'bafybeigdyrztabcdefghijklmnopqrstuvwxyz1234567890';
-    const reasoningCID = 'bafybeigreasoningdyrztabcdefghijklmnopqrstuvwxyz00';
+    const evidenceCID = 'bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi';
+    const reasoningCID = 'QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco';
     await client.escalateToUMA(DISPUTE_ID, evidenceCID, reasoningCID);
     expect(calls[0].data).toBe(
       IFACE.encodeFunctionData('escalateToUMA', [DISPUTE_ID, evidenceCID, reasoningCID])

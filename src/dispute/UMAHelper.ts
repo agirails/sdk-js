@@ -2,6 +2,7 @@ import { Contract, Interface, Signer } from 'ethers';
 import BondEscalationABI from '../abi/BondEscalation.json';
 import IOptimisticOracleV3ABI from '../abi/IOptimisticOracleV3.json';
 import ERC20ABI from '../abi/ERC20.json';
+import { validateCID } from '../utils/validation';
 
 // PARITY: python-sdk-v2/src/agirails/dispute/uma_helper.py
 // This file and its Python twin MUST stay 1:1 — every public method/constant
@@ -326,6 +327,8 @@ export class UMAHelper {
     reasoningCID: string,
     disputer: string
   ): Promise<{ assertionId: string; escalateTxHash: string; disputeTxHash: string }> {
+    validateCID(evidenceCID, 'evidenceCID');
+    validateCID(reasoningCID, 'reasoningCID');
     // 0. read the effective per-side bond = max($500, getMinimumBond(USDC)),
     //    matching BondEscalation.sol's dynamic bond (a pure read, not recorded
     //    as a write). Under the default regime this is $500 (UMA_BOND).

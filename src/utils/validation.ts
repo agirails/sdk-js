@@ -30,6 +30,9 @@ export const SIGNATURE_PATTERN = /^0x[a-fA-F0-9]{130}$/;
 /** CID validation pattern (CIDv0 or CIDv1) */
 export const CID_PATTERN = /^(Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{58,})$/;
 
+/** Maximum accepted CID length in characters (matches the on-chain MAX_CID_LENGTH). */
+export const MAX_CID_LENGTH = 256;
+
 /** Arweave TX ID pattern (43 characters, base64url) */
 export const ARWEAVE_TX_ID_PATTERN = /^[a-zA-Z0-9_-]{43}$/;
 
@@ -320,13 +323,25 @@ export async function validateEndpointURL(endpoint: string, fieldName: string = 
  * @param fieldName - Field name for error messages
  * @throws {InvalidCIDError} If CID is invalid
  */
-export function validateCID(cid: string, _fieldName: string = 'cid'): void {
+export function validateCID(cid: string, fieldName: string = 'cid'): void {
   if (!cid || typeof cid !== 'string') {
-    throw new InvalidCIDError(String(cid), 'CID is required');
+    throw new InvalidCIDError(String(cid), 'CID is required', fieldName);
+  }
+
+  if (cid.length > MAX_CID_LENGTH) {
+    throw new InvalidCIDError(
+      `${cid.slice(0, 64)}...`,
+      `CID exceeds ${MAX_CID_LENGTH} characters (got ${cid.length})`,
+      fieldName
+    );
   }
 
   if (!CID_PATTERN.test(cid)) {
-    throw new InvalidCIDError(cid, 'Invalid CID format (expected CIDv0 Qm... or CIDv1 bafy...)');
+    throw new InvalidCIDError(
+      cid,
+      'Invalid CID format (expected CIDv0 Qm... or CIDv1 bafy...)',
+      fieldName
+    );
   }
 }
 
