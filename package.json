@@ -99,8 +99,8 @@
     "@irys/sdk": "0.2.11",
     "@noble/curves": "^1.9.0",
     "@x402/core": "~2.9.0",
-    "@x402/evm": "~2.9.0",
-    "@x402/fetch": "~2.9.0",
+    "@x402/evm": "~2.33.0",
+    "@x402/fetch": "~2.33.0",
     "commander": "11.1.0",
     "did-resolver": "4.1.0",
     "dotenv": "17.2.3",
@@ -112,7 +112,7 @@
     "proper-lockfile": "4.1.2",
     "viem": "^2.47.12",
     "yaml": "^2.8.2",
-    "zod": "^3.22.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
