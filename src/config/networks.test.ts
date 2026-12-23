@@ -146,16 +146,6 @@ describe('Networks Config', () => {
       expect(config.contracts.escrowVault).toBe('0x262D5912A9612F0c66dA5d13B4E678D50ebC44b5');
     });
 
-    it('should have correct X402Relay on base-sepolia (deprecated but still set)', () => {
-      const config = getNetwork('base-sepolia');
-      expect(config.contracts.x402Relay).toBe('0x110b25bb3d45c40dfcf34bb451aa7069b2a1cb3b');
-    });
-
-    it('should NOT have X402Relay on base-mainnet (deprecated, no mainnet redeploy)', () => {
-      const config = getNetwork('base-mainnet');
-      expect(config.contracts.x402Relay).toBeUndefined();
-    });
-
     it('should throw on unknown network', () => {
       expect(() => getNetwork('ethereum-mainnet')).toThrow('Unknown network');
     });

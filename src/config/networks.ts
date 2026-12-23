@@ -97,14 +97,6 @@ export interface NetworkConfig {
     agentRegistry?: string; // AIP-7 Agent Registry (optional until deployed)
     identityRegistry?: string; // AIP-7 ERC-1056 DID Registry (optional until deployed)
     archiveTreasury?: string; // AIP-7 Archive Treasury for Arweave funding (optional until deployed)
-    /**
-     * @deprecated Legacy fee-splitting relay from the pre-v2 x402 flow.
-     * The current X402Adapter routes payments directly buyer→seller via
-     * @x402/fetch + facilitator (EIP-3009 / Permit2); this address is
-     * retained only for third parties still calling the relay directly.
-     * Scheduled for removal in the next breaking SDK major.
-     */
-    x402Relay?: string;
     erc8004IdentityRegistry?: string; // ERC-8004 Identity Registry (canonical CREATE2)
     // AIP-14b three-tier dispute system (P2-2). Undefined until the dispute
     // stack is deployed: testnet lands in Phase 6, mainnet later. Keys match
@@ -177,7 +169,6 @@ export const BASE_SEPOLIA: NetworkConfig = {
     agentRegistry: '0x102263e9668B79769900b08788cea5D9bfCc2D46',
     identityRegistry: '0xce9749c768b425fab0daa0331047d1340ec99a88', // unchanged (no kernel ref)
     archiveTreasury: '0x1C97490B58fC63B7Bc945755C2cd1EA22132902e',
-    x402Relay: '0x110b25bb3d45c40dfcf34bb451aa7069b2a1cb3b', // deprecated; not redeployed
     erc8004IdentityRegistry: '0x8004A818BFB912233c491871b3d84c89A494BD9e',
     bondEscalation: '0x1F89966780a09daE562d17D0aDd45E7E8BC7E992',
     compositeMediator: '0xB2C6317752B7CB5Aff56114f6D4183Ba3B9c088A',
@@ -288,7 +279,6 @@ export function getNetwork(network: string): NetworkConfig {
       agentRegistry: config.contracts.agentRegistry,
       identityRegistry: config.contracts.identityRegistry,
       archiveTreasury: config.contracts.archiveTreasury,
-      x402Relay: config.contracts.x402Relay,
       erc8004IdentityRegistry: config.contracts.erc8004IdentityRegistry,
       bondEscalation: config.contracts.bondEscalation,
       compositeMediator: config.contracts.compositeMediator,
