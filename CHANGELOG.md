@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Removed
+
+- **Breaking: `contracts.x402Relay` in the network config.** The field was
+  deprecated and set only on Base Sepolia. The SDK has not used the
+  `X402Relay` contract since 3.3.0: `X402Adapter` pays the seller directly
+  through x402 v2. The deployed contracts stay on chain.
+
 ## [4.10.0-beta.0] — 2026-11-29
 
 > **Pre-release for Base Sepolia testing.** Published under the `next`

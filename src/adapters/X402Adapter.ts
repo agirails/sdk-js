@@ -13,7 +13,7 @@
  * - Smart Wallet buyers use Permit2 path (ERC-1271 + ERC-6492 via viem)
  * - EOA buyers use either path
  *
- * Zero fee layer: payTo goes directly to seller. X402Relay is never used.
+ * Zero fee layer: payTo goes directly to seller.
  * Zero reputation hooks: ERC-8004 registry never touched on x402 payments.
  *
  * Architecture rationale and Smart Wallet signing flow are documented in
